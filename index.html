@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ANTIGRAVITY: NEON RUN</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <script async src="https://unpkg.com/es-module-shims@1.8.0/dist/es-module-shims.js"></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.158.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.158.0/examples/jsm/",
+            "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.2/index.js",
+            "cannon-es": "https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="ui-layer">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <h1 class="glitch" data-text="ANTIGRAVITY">ANTIGRAVITY</h1>
+            <h2 class="subtitle">NEON RUN</h2>
+            <p class="instructions">
+                L/R ARROWS: Lanes | UP: Jump | DOWN: Slide<br>
+                SPACE: FLIP GRAVITY
+            </p>
+            <button id="start-btn" class="cyber-btn">INITIALIZE CORE</button>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="label">DISTANCE</span>
+                    <span id="distance-val" class="value">0m</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">SPEED</span>
+                    <span id="speed-val" class="value">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">GRAVITY</span>
+                    <span id="gravity-val" class="value">DOWN</span>
+                </div>
+            </div>
+            <div id="combo-display" class="combo hidden">COMBO x<span id="combo-val">1</span></div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="screen hidden">
+            <h1 class="critical">SYSTEM FAILURE</h1>
+            <p class="final-score">TOTAL DISTANCE: <span id="final-dist">0</span>m</p>
+            <button id="retry-btn" class="cyber-btn">REBOOT SYSTEM</button>
+        </div>
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
